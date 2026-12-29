@@ -1,0 +1,183 @@
+{
+	"name": "code-reader-living",
+	"displayName": "Code Reader (WeChat)",
+	"description": "把阅读内容伪装成代码的悬浮阅读器（微信读书书源）。",
+	"version": "0.1.1",
+	"publisher": "living-v",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Living-v/code-reader-living.git"
+	},
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [
+		"onCommand:codeReader.openReader",
+		"onCommand:codeReader.login",
+		"onCommand:codeReader.pasteSession",
+		"onCommand:codeReader.configureApiKey",
+		"onCommand:codeReader.configureReaderToken",
+		"onCommand:codeReader.selectBook",
+		"onCommand:codeReader.selectChapter",
+		"onCommand:codeReader.refresh",
+		"onCommand:codeReader.clearData",
+		"onCommand:codeReader.configureDecoy",
+		"onCommand:codeReader.editDecoy"
+	],
+	"main": "./extension.js",
+	"dependencies": {
+		"playwright-core": "^1.62.1",
+		"https-proxy-agent": "^7.0.6"
+	},
+	"icon": "icon.png",
+	"keywords": [
+		"阅读",
+		"微信读书",
+		"伪装",
+		"reader"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "codeReader.openReader",
+				"title": "阅读：开始阅读"
+			},
+			{
+				"command": "codeReader.login",
+				"title": "阅读：扫码登录微信读书"
+			},
+			{
+				"command": "codeReader.pasteSession",
+				"title": "阅读：粘贴 Cookie 登录"
+			},
+			{
+				"command": "codeReader.configureApiKey",
+				"title": "阅读：配置 API Key"
+			},
+			{
+				"command": "codeReader.configureReaderToken",
+				"title": "阅读：配置 Reader Token"
+			},
+			{
+				"command": "codeReader.selectBook",
+				"title": "阅读：书架"
+			},
+			{
+				"command": "codeReader.selectChapter",
+				"title": "阅读：目录"
+			},
+			{
+				"command": "codeReader.next",
+				"title": "阅读：下一页"
+			},
+			{
+				"command": "codeReader.previous",
+				"title": "阅读：上一页"
+			},
+			{
+				"command": "codeReader.nextChapter",
+				"title": "阅读：下一章"
+			},
+			{
+				"command": "codeReader.previousChapter",
+				"title": "阅读：上一章"
+			},
+			{
+				"command": "codeReader.refresh",
+				"title": "阅读：刷新当前章节"
+			},
+			{
+				"command": "codeReader.bossKey",
+				"title": "阅读：老板键"
+			},
+			{
+				"command": "codeReader.clearData",
+				"title": "阅读：清除登录与进度数据"
+			},
+			{
+				"command": "codeReader.configureDecoy",
+				"title": "阅读：自定义伪装模板"
+			},
+			{
+				"command": "codeReader.editDecoy",
+				"title": "阅读：编辑伪装文件 text_buffer"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "codeReader.next",
+				"key": "ctrl+alt+right"
+			},
+			{
+				"command": "codeReader.previous",
+				"key": "ctrl+alt+left"
+			},
+			{
+				"command": "codeReader.nextChapter",
+				"key": "ctrl+alt+down"
+			},
+			{
+				"command": "codeReader.previousChapter",
+				"key": "ctrl+alt+up"
+			},
+			{
+				"command": "codeReader.bossKey",
+				"key": "ctrl+alt+b"
+			}
+		],
+		"configuration": {
+			"title": "Code Reader",
+			"properties": {
+				"codeReader.tabTitle": {
+					"type": "string",
+					"default": "text_buffer.ts",
+					"description": "伪装窗口的标签标题。"
+				},
+				"codeReader.pageLines": {
+					"type": "number",
+					"default": 12,
+					"minimum": 1,
+					"maximum": 100,
+					"description": "每页显示的正文行数。"
+				},
+				"codeReader.commentWidth": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"maximum": 200,
+					"description": "每行宽度，0 为自适应。"
+				},
+				"codeReader.showStatusBar": {
+					"type": "boolean",
+					"default": true,
+					"description": "状态栏显示页码。"
+				},
+				"codeReader.scrollPaging": {
+					"type": "boolean",
+					"default": true,
+					"description": "滚轮翻页。"
+				},
+				"codeReader.decoyTemplate": {
+					"type": "string",
+					"default": "",
+					"editPresentation": "multilineText",
+					"markdownDescription": "伪装文件初始模板。"
+				},
+				"codeReader.decoyBeginMarker": {
+					"type": "string",
+					"default": "[reader:begin]",
+					"description": "插入区起始标记。"
+				},
+				"codeReader.decoyEndMarker": {
+					"type": "string",
+					"default": "[reader:end]",
+					"description": "插入区结束标记。"
+				}
+			}
+		}
+	}
+}
