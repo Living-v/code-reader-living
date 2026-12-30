@@ -2,7 +2,7 @@
 	"name": "code-reader-living",
 	"displayName": "Code Reader (WeChat)",
 	"description": "把阅读内容伪装成代码的悬浮阅读器（微信读书书源）。",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"publisher": "living-v",
 	"license": "MIT",
 	"repository": {
